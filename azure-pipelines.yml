@@ -5,11 +5,15 @@ pool:
   vmImage: 'ubuntu-latest'
 
 steps:
-- task: UsePythonVersion@0
-  inputs:
-    versionSpec: '3.x'
-  displayName: 'Use Python 3.x'
+- script: |
+    echo "Hello, World!"
+  displayName: 'Run a one-line script'
 
 - script: |
-    python helloworld.py
-  displayName: 'Run helloworld.py'
+    echo "This is my first pipeline script"
+  displayName: 'Run a multi-line script'
+
+- script: |
+    echo "This is my first pipeline script"
+    echo "This is my second pipeline script"
+  displayName: 'Run a multi-line script with multiple commands'
