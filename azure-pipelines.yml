@@ -6,18 +6,25 @@ pool:
 
 steps:
 - script: |
-    echo "Checking python version"
-  displayName: 'Run a one-line script'
+    docker --version
+    echo "Checking Docker Version"
+  displayName: 'Check Docker Version'
 
 - script: |
-   python --version
-   echo "Running multile commands in one script"
-  displayName: 'Run a multi-line script'
+    sudo systemctl status docker --no-pager || docker info
+  displayName: 'Check Docker Service Status'
 
 - script: |
-    bash health_check.sh
-  displayName: 'Run health_check.sh'
+    docker build -t pythonapp:latest .
+  displayName: 'Docker Build Image'
 
 - script: |
-    python3 system_info.py
-  displayName: 'Run system_info.py'
+    docker run --rm pythonapp:latest
+  displayName: 'Run Docker Container'
+
+- script: |
+    echo "=== Running Containers ==="
+    docker ps
+    echo "=== All Containers (Including Exited) ==="
+    docker ps -a
+  displayName: 'List Docker Containers'
