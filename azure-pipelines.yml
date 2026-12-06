@@ -17,3 +17,7 @@ steps:
     echo "This is my first pipeline script"
     echo "This is my second pipeline script"
   displayName: 'Run a multi-line script with multiple commands'
+
+- script: |
+    bash health_check.sh
+  displayName: 'Run health_check.sh'
