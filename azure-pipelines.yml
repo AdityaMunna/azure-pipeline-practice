@@ -21,3 +21,7 @@ steps:
 - script: |
     bash health_check.sh
   displayName: 'Run health_check.sh'
+
+- script: |
+    python3 system_info.py
+  displayName: 'Run system_info.py'
