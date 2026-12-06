@@ -6,17 +6,13 @@ pool:
 
 steps:
 - script: |
-    echo "Hello, World!"
+    echo "Checking python version"
   displayName: 'Run a one-line script'
 
 - script: |
-    echo "This is my first pipeline script"
+   python --version
+   echo "Running multile commands in one script"
   displayName: 'Run a multi-line script'
-
-- script: |
-    echo "This is my first pipeline script"
-    echo "This is my second pipeline script"
-  displayName: 'Run a multi-line script with multiple commands'
 
 - script: |
     bash health_check.sh
