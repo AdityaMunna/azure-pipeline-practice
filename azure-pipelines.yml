@@ -19,7 +19,7 @@ steps:
   displayName: 'Docker Build Image'
 
 - script: |
-    docker run --rm pythonapp:latest
+    docker run  pythonapp:latest
   displayName: 'Run Docker Container'
 
 - script: |
